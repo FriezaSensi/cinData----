@@ -1,0 +1,62 @@
+{
+    "manifest_version":  3,
+    "name":  "cinData 人机验证",
+    "version":  "1.4.12",
+    "description":  "聚焦人机验证弹窗做视觉定位（1.4.0 支持多运营商大模型：MiniMax / Anthropic / OpenAI / Gemini / 通义千问 / 智谱 GLM / Moonshot / SiliconFlow / OpenRouter / 自定义兼容协议），在网页上标注目标坐标，弹窗里显示识别进度与落点坐标，支持本机 Python 桥接服务点击与拖动。仅限授权测试；内置诊断日志；没填 API Key 时退回本地识别。",
+    "minimum_chrome_version":  "116",
+    "permissions":  [
+                        "activeTab",
+                        "scripting",
+                        "storage",
+                        "notifications",
+                        "clipboardWrite"
+                    ],
+    "host_permissions":  [
+                             "\u003call_urls\u003e"
+                         ],
+    "background":  {
+                       "service_worker":  "src/background.js",
+                       "type":  "module"
+                   },
+    "action":  {
+                   "default_title":  "cinData 人机验证",
+                   "default_popup":  "src/popup/popup.html",
+                   "default_icon":  {
+                                        "16":  "icons/icon16.png",
+                                        "48":  "icons/icon48.png",
+                                        "128":  "icons/icon128.png"
+                                    }
+               },
+    "options_ui":  {
+                       "page":  "src/options/options.html",
+                       "open_in_tab":  true
+                   },
+    "commands":  {
+                     "run-locate-click":  {
+                                              "suggested_key":  {
+                                                                    "default":  "Alt+Shift+V"
+                                                                },
+                                              "description":  "Run the last instruction on the current page"
+                                          }
+                 },
+    "icons":  {
+                  "16":  "icons/icon16.png",
+                  "48":  "icons/icon48.png",
+                  "128":  "icons/icon128.png"
+              },
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "\u003call_urls\u003e"
+                                            ],
+                                "js":  [
+                                           "src/content/content.js"
+                                       ],
+                                "css":  [
+                                            "src/content/content.css"
+                                        ],
+                                "run_at":  "document_idle",
+                                "all_frames":  false
+                            }
+                        ]
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>cinData 人机验证</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="logo"></span>
+      <div>
+        <div class="title">cinData 人机验证</div>
+      </div>
+    </header>
+
+    <div class="actions">
+      <button id="locate" class="primary">识别并操作</button>
+      <button id="clear">清除</button>
+    </div>
+
+    <div id="progress" class="progress" hidden>
+      <div class="track"><div class="bar"></div></div>
+      <div class="pline">
+        <span class="pstage" id="progressStage">识别中</span>
+        <span class="plabel" id="progressLabel"></span>
+      </div>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="result" class="result"></div>
+
+    <footer>
+      <span id="providerBadge" style="color:#9aa0ad;font-size:11px;"></span>
+      <a href="#" id="openOptions">设置</a>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

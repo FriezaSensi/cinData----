@@ -1,0 +1,32 @@
+{
+  "_说明": "在此文件集中配置各运营商 API Key 或自定义模型方案。填写非空 apiKey 后重新加载扩展（或在设置页点「重新读取 keys.json」）即可生效；留空则沿用设置页里保存的本地 Key。",
+  "defaultProvider": "",
+  "activeProfile": "",
+  "keys": {
+    "minimax": "",
+    "gemini": "",
+    "anthropic": "",
+    "openai": "",
+    "qwen": "",
+    "zhipu": "",
+    "moonshot": "",
+    "siliconflow": "",
+    "openrouter": "",
+    "deepseek": "",
+    "custom": ""
+  },
+  "profiles": [
+    {
+      "name": "MiniMax · MiniMax-M3.1-Flash",
+      "provider": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "apiKey": ""
+    },
+    {
+      "name": "Google Gemini · gemini-3.6-flash",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "apiKey": ""
+    }
+  ]
+}

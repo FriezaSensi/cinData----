@@ -1,0 +1,10 @@
+{
+    "name":  "cindata-human-verify",
+    "version":  "1.4.12",
+    "private":  true,
+    "type":  "module",
+    "description":  "Chrome 扩展「cinData 人机验证」1.4.0：结构优化 + 多运营商视觉大模型（Anthropic/MiniMax、OpenAI 兼容、Google Gemini）+ 独立配置记忆 + 诊断日志 + 无 Key 本地降级",
+    "scripts":  {
+                    "bridge":  "python python/mmvc_bridge.py"
+                }
+}

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>cinData 人机验证 · 设置</title>
+    <style>
+      :root {
+        --bg: #16171b;
+        --panel: #1f2026;
+        --line: #2d2f37;
+        --text: #e9eaee;
+        --muted: #9aa0ad;
+        --accent: #4c8dff;
+        --ok: #34c759;
+        --err: #ff6b60;
+      }
+      * { box-sizing: border-box; }
+      body {
+        max-width: 740px;
+        margin: 0 auto;
+        padding: 32px 24px 60px;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.7 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      h1 { font-size: 20px; margin: 0; }
+      .badge {
+        font-size: 11px;
+        color: var(--accent);
+        background: rgba(76, 141, 255, 0.14);
+        border: 1px solid rgba(76, 141, 255, 0.35);
+        border-radius: 999px;
+        padding: 1px 8px;
+      }
+      fieldset {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 0 0 18px;
+        background: var(--panel);
+      }
+      legend { padding: 0 8px; font-size: 12px; color: var(--muted); }
+      label.row { display: block; margin-bottom: 16px; }
+      label.row:last-child { margin-bottom: 0; }
+      label.row > span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      input[type=text], input[type=password], select {
+        width: 100%;
+        padding: 9px 11px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #121317;
+        color: var(--text);
+        outline: none;
+        font-family: inherit;
+        font-size: 13px;
+      }
+      input:focus, select:focus { border-color: var(--accent); }
+      .inline { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+      .inline:first-child { margin-top: 0; }
+      .inline input { flex: 1; min-width: 180px; }
+      button {
+        padding: 9px 18px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      button.ghost {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--line);
+        font-weight: 400;
+      }
+      button.chip {
+        padding: 4px 10px;
+        font-size: 12px;
+        border-radius: 999px;
+      }
+      #status { margin-top: 12px; font-size: 12px; min-height: 18px; }
+      .pre {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+      .hidden { display: none !important; }
+      a { color: var(--accent); }
+      .profile-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 260px;
+        overflow-y: auto;
+      }
+      .profile-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #121317;
+      }
+      .profile-item.active {
+        border-color: var(--accent);
+        background: rgba(76, 141, 255, 0.08);
+      }
+      .profile-info { min-width: 0; flex: 1; }
+      .profile-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .profile-tag {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--ok);
+        background: rgba(52, 199, 89, 0.14);
+        border: 1px solid rgba(52, 199, 89, 0.35);
+        border-radius: 999px;
+        padding: 0 7px;
+      }
+      .profile-sub {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .profile-actions { display: flex; gap: 6px; flex: none; }
+      .profile-actions button { padding: 5px 11px; font-size: 12px; }
+      button.danger {
+        background: transparent;
+        color: var(--err);
+        border-color: rgba(255, 107, 96, 0.35);
+        font-weight: 400;
+      }
+      .profile-empty {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px dashed var(--line);
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>cinData 人机验证 · 设置</h1>
+      <span class="badge">v1.4.10</span>
+    </div>
+
+    <fieldset>
+      <legend>模型方案（快速切换）</legend>
+
+      <div id="profileList" class="profile-list"></div>
+
+      <label class="row" style="margin-top:12px;">
+        <span>方案名称（每个模型可存成一个方案，切换免重填密钥）</span>
+        <div class="inline">
+          <input id="profileName" type="text" spellcheck="false" placeholder="留空自动生成，如 Google Gemini · gemini-3.8-flash" />
+          <button id="saveAsNewProfile" type="button">存为新方案</button>
+          <button id="updateActiveProfile" class="ghost" type="button">更新当前方案</button>
+        </div>
+      </label>
+      <div class="inline">
+        <button id="reloadKeyFile" class="ghost chip" type="button">重新读取 keys.json</button>
+        <button id="exportKeyFile" class="ghost chip" type="button">复制为 keys.json 配置</button>
+      </div>
+      <div class="note" id="keyFileNote">支持在扩展根目录 <code>keys.json</code> 集中配置各运营商密钥与模型方案（非空密钥优先生效）。</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>大模型运营商与接入</legend>
+
+      <div class="grid2">
+        <label class="row">
+          <span>运营商</span>
+          <select id="provider"></select>
+        </label>
+
+        <label class="row">
+          <span>请求协议</span>
+          <select id="protocol"></select>
+        </label>
+      </div>
+      <div class="note" id="providerHint" style="margin-top:-6px; margin-bottom:14px;"></div>
+
+      <label class="row">
+        <span>接口地址（Endpoint URL）</span>
+        <input id="endpoint" type="text" spellcheck="false" placeholder="https://..." />
+        <div class="inline" id="endpointPresets"></div>
+      </label>
+
+      <label class="row">
+        <span>API Key（可在扩展根目录 keys.json 集中配置，或在此按运营商保存）</span>
+        <div class="inline">
+          <input id="apiKey" type="password" spellcheck="false" placeholder="sk-..." />
+          <button id="toggleKey" class="ghost" type="button">显示</button>
+        </div>
+        <div class="note" id="keyHint"></div>
+        <div class="inline">
+          <button id="useRecommended" class="ghost chip" type="button">用推荐接口地址</button>
+        </div>
+      </label>
+
+      <div class="grid2">
+        <label class="row">
+          <span>常用视觉模型</span>
+          <select id="modelPreset"></select>
+        </label>
+
+        <label class="row">
+          <span>模型 ID（支持自定义输入）</span>
+          <input id="model" type="text" list="modelList" spellcheck="false" placeholder="选择预设或输入模型名" />
+          <datalist id="modelList"></datalist>
+        </label>
+      </div>
+
+      <label class="row" id="effortRow">
+        <span>思考深度 effort（仅 Anthropic / MiniMax 协议生效）</span>
+        <select id="effort">
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+          <option value="xhigh">xhigh</option>
+          <option value="max">max</option>
+        </select>
+      </label>
+
+      <label class="row">
+        <span>默认指令（快捷键 Alt+Shift+V 使用）</span>
+        <input id="lastInstruction" type="text" spellcheck="false" placeholder="例如：小微企业" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>操作题型（要操作什么）</legend>
+
+      <label class="row">
+        <span>题型</span>
+        <select id="taskMode">
+          <option value="auto">自动 · 按页面提示词匹配</option>
+          <option value="shapes-in-order">第一档 · 按顺序点击图形</option>
+          <option value="text-in-order">第二档 · 按顺序点击文字</option>
+          <option value="text-below-in-order">第三档 · 按顺序点击下方文字</option>
+          <option value="slider">滑块 · 找缺口拖到位</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>操作方式</legend>
+
+      <label class="row">
+        <span>谁来执行这次操作</span>
+        <select id="clickExecutor">
+          <option value="auto">自动 · 按界面匹配（滑块拖动 / 点击依次点）</option>
+          <option value="python-win32">Python 脚本 · Win32 真鼠标（会移动指针）</option>
+          <option value="internal">页面内合成点击（不依赖外部进程）</option>
+          <option value="python-cdp">Python 脚本 · CDP 精确点击（不动鼠标）</option>
+          <option value="python-drag">拖动 · 按住滑块拖到位</option>
+        </select>
+      </label>
+
+      <label class="row">
+        <span>诊断日志</span>
+        <select id="diagEnabled">
+          <option value="0">关</option>
+          <option value="1">开 · 每个阶段与每次报错写到本机 diag.log</option>
+        </select>
+      </label>
+
+      <label class="row">
+        <span>Python 桥接地址</span>
+        <input id="bridgeUrl" type="text" spellcheck="false" placeholder="http://127.0.0.1:8765/click" />
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button id="save" type="button">保存设置</button>
+      <button id="reset" class="ghost" type="button">恢复默认</button>
+      <button id="testConn" class="ghost" type="button">测试连接</button>
+    </div>
+    <div id="status"></div>
+    <pre id="testResult" class="pre"></pre>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

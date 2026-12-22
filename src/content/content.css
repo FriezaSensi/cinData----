@@ -1,0 +1,8 @@
+/* 内容脚本样式：辅助标注层本身用内联样式，这里只做兜底与隔离 */
+#mmvc-overlay-root {
+  all: initial;
+}
+
+#mmvc-overlay-root * {
+  box-sizing: border-box;
+}
